@@ -16,6 +16,18 @@ Decisions, strategy, delicate code and final text stay in the main session.
 2. Parts independent? Launch several subagents in one message (no shared files).
 3. Batch small; ask for short output or output to a file.
 
+## Enforcement (optional hook)
+Warn on the 4th consecutive read-type call (shell/read/grep/glob/browser), block from the 8th; repeating the call passes. A subagent spawn or a new human message resets the count. A shell call marked `direct: <reason>` is never blocked.
+
+## Command output
+Filter before it enters context: `tail -20`, `grep -i error`, quiet flags, SQL `count(*)` or `limit`. Output is re-sent on every later call; keep only what the decision needs.
+
+## Platform services
+Use the service's CLI first (hosting CLI, DB CLI; read-only queries for DB). MCP/connector only when the CLI can't do it; tell the owner immediately so the CLI gets fixed afterwards.
+
+## Images
+Compare by script, no AI: download, perceptual hash, distance per pair, contact sheet. Never batch-read images into the model; above ~20 model-read images, get owner approval. One contact sheet, one read, for doubtful pairs. Perceptual hash finds the same photo (small distance), not the same object: combine with other fields (e.g. size, date). Per-source threshold: [TBC].
+
 ## Prompts for subagents
 They start cold. Give: goal, absolute paths, exact sections to read, output format and length cap, what not to do, explicit `model` and `effort` (`model-routing.md`).
 
@@ -40,6 +52,9 @@ They start cold. Give: goal, absolute paths, exact sections to read, output form
 - Verify cheaply (log, `show --stat`, checkbox), do not re-run.
 - Git ceremony was a measured cost driver: commit each step with a single script call, not many git commands.
 - No screenshots in the main session; a subagent returns a short summary.
+
+## Specialist agents
+Thin agent definition (role, tools, output format, "read the playbook") + separate evergreen playbook with the method + one registry listing all agents. Method changes touch the playbook only.
 
 ## Keep notes cheap to load
 - Short, dense notes written as context for an AI, not as manuals.

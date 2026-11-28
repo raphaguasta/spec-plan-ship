@@ -49,7 +49,12 @@ Orchestrator does not commit as executors return. It waits for the whole group; 
 ## Cheap verification by the orchestrator
 ONE git call (`git -C <wt> log --oneline -3 --stat`) plus checkbox `[x]` and gate lines present. It does not re-run tests.
 
+Executors run only the gates and e2e suites a scope selector prints for the changed files (selective e2e), not the full suite.
+
 Executors never background anything needed to finish; long build/e2e runs in foreground with a timeout.
+
+## Shared local DB
+If a local DB reset would clobber another worktree's in-flight migration, the executor stops and asks. With OK: dump the local DB to scratch first, reset; the other worktree re-applies its migration on resume.
 
 ## Failure handling
 - `failed`: one retry with a fresh executor, the failure report, and the next model tier up.

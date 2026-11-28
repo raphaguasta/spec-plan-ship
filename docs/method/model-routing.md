@@ -10,6 +10,9 @@ Principle: pay for the smallest model that can do the step *and be checked by a 
 | opus-class (top) | exception only: hard architecture decision, or the human asks. State the reason in the prompt | low/medium |
 | main session | decisions, strategy, tradeoffs, final text, the orchestration itself | session default |
 
+## Recommendations
+Technical recommendations (infra, region, cost, architecture, vendor) come only after reading the product spec and checking the live service. Facts that feed them are read in full (no truncated listings, all projects). Not checked → say so; never recommend on assumption.
+
 ## Haiku-class test (all must hold)
 1. Scope and expected result are defined.
 2. No design decision inside the step.

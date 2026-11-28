@@ -16,6 +16,9 @@ Nothing reaches the human until every gate is `ok` or `n/a` (with reason). Missi
 | 8 | Docs | spec, checkbox, map/index updated as the repo requires |
 | 9 | Prod impact listed | migrations, env vars, jobs, data writes, deploys, external side effects |
 
+Scope: run only the gates and e2e suites a scope selector prints for the changed files (selective e2e), not the full suite.
+Waiver: gates for an area the plan does not change (e.g. UI gates on a SQL-only plan) may be waived with owner approval; report `n.a.` in the plan's single production question.
+
 Adapt the list per repo; keep numbering stable so reports are comparable.
 
 ## Executor report (required)
@@ -42,7 +45,7 @@ Asked once per plan, after all gates, never per step.
 
 Format:
 ```
-Plan: <name>   Branch: feat/<name>   Gates: all ok
+Plan: <name>   Branch: feat/<name>   Gates: all ok (n.a.: <waived gates, if any>)
 VALIDATE (what you should look at):
  - <1–5 observable checks, with URL/command>
 CHANGES IN PRODUCTION if you say yes:

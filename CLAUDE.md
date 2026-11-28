@@ -18,6 +18,8 @@ Keep it short. Claude reads it every session; every line costs context.
 5. **No secrets in the repo.** Tokens, passwords, `.env`, personal data, real customer names: never. Run `bash scripts/check-sensitive.sh` before pushing.
 6. **Pending work is born in `TASKS.md`, never only in a log.** Anything left to do (deploy, validation, open worktree, decision) gets an item under "In progress / waiting" with an owner. At wrap-up run `bash scripts/loose-ends.sh --fix` and leave no `!`.
 7. **Be a critical partner.** Point out contradictions with specs, decisions or the plan before executing.
+8. **Main session only decides, edits exact text and converses.** ≥4 consecutive reads/searches, a large read, browser automation or repetitive edits → subagent (small model, medium effort; mid model, low effort if judgment needed), short output. Optional hook: warn on the 4th consecutive read-type call, block from the 8th; a shell call marked `direct: <reason>` bypasses it.
+9. **Technical recommendations (infra, region, cost, architecture, vendor) only after reading the product spec and checking the live service.** Facts used are read in full, no truncated listings. Not checked → say so.
 
 ## The path of every change
 
@@ -30,7 +32,7 @@ card → spec → plan → worktree → one executor subagent per step → gates
 5. Gates ([docs/method/gates.md](docs/method/gates.md)) pass locally: tests, typecheck/lint, secret scan, rule-id check, diff review.
 6. Ask the human **once**: what to validate and everything that changes in production. "Yes" releases merge, deploy, docs and cleanup.
 
-Skip the trail for chat, research and edits of 1–2 files.
+Skip the trail (and the worktree) for conversation, research, reading and point edits of 1–2 files.
 
 ## Model routing
 
@@ -47,6 +49,9 @@ Skip the trail for chat, research and edits of 1–2 files.
 - Files over ~15 KB: `grep -n '^#'`, then read only the section needed.
 - Never read whole logs or CSVs: use `head`, `grep` or a script.
 - Delegate ≥4 consecutive read/search calls to a subagent; ask for a short answer.
+- Filter command output before it enters context (`tail`, `grep error`, quiet flags, SQL `count`/`limit`): only what the decision needs.
+- Platform services via their CLI first (hosting CLI, DB CLI). MCP/connector only if the CLI can't do it; then tell the owner right away so the CLI gets fixed.
+- Images: compare by script (perceptual hash distance, contact sheet), never batch-read into the model; above ~20 model-read images, ask the owner.
 - One big task per session; start a new session for the next one.
 - Details: [docs/method/context-economy.md](docs/method/context-economy.md).
 

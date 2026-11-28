@@ -22,6 +22,7 @@ You are the orchestrator only. You do not implement steps yourself. Follow `docs
    - Worktree path, branch, plan path, step id.
    - `files:` it may touch, and `reads:` sections it must read.
    - The `check:` command and the definition of done: check passes, gates run, then ONE `scripts/close-step.sh` call (checkbox + add + commit + push).
+   - Gates and e2e: run only the gates and e2e suites the scope selector prints for the changed files, not the full suite.
    - Never background anything needed to finish; long build/e2e runs in foreground with a timeout.
    - What earlier steps left behind.
    - Forbidden: touching any file outside `files:`, reading or writing secrets or `.env*`, widening scope, asking the human.
@@ -29,10 +30,11 @@ You are the orchestrator only. You do not implement steps yourself. Follow `docs
 7. Verify cheaply: ONE git call, `git -C <wt> log --oneline -3 --stat`, plus checkbox and report lines. Do not re-run tests.
    - Parallel group: do not commit step by step as executors return. Wait for the whole group; one closer runs the done-definition once, fixes only integration breaks, runs `close-step.sh` once per step.
    - Every step commit is one `close-step.sh` call, by whoever commits (executor, group closer, orchestrator). Ad-hoc git only to inspect and to finish the plan.
+   - Local DB reset that would clobber another worktree's in-flight migration: executor stops and asks. With OK: dump the local DB to scratch first, reset; the other worktree re-applies on resume.
 8. On `failed`: one retry with a fresh executor, the failure report and the next tier up. A second failure or a `blocked` step stops the plan; keep commits and ask the owner.
 
 ## Gates and the question
-9. Run the gates from the plan (`docs/method/gates.md`); every item must be `ok` or `n/a` with a reason. Commit and push the worktree branch.
+9. Run the gates from the plan (`docs/method/gates.md`); every item must be `ok` or `n/a` with a reason. Gates for an area the plan does not change (e.g. UI gates on a SQL-only plan) may be waived with owner approval; record as `n.a.` in the production question. Commit and push the worktree branch.
 10. Ask the ONE production question in the format of `docs/method/gates.md`, listing everything that changes in production. Ask it once per plan, never per step.
 
 ## After "yes" only
