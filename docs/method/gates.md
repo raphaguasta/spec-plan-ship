@@ -16,7 +16,9 @@ Nothing reaches the human until every gate is `ok` or `n/a` (with reason). Missi
 | 8 | Docs | spec, checkbox, map/index updated as the repo requires |
 | 9 | Prod impact listed | migrations, env vars, jobs, data writes, deploys, external side effects |
 
-Scope: run only the gates and e2e suites a scope selector prints for the changed files (selective e2e), not the full suite.
+Split (full gates on every step made iteration too slow):
+- Per step (fast, seconds): tests related to touched files, typecheck, lint of touched files. No full build, no E2E per step.
+- Once at the end, before the single production question: full test suite, build, E2E suites selected for the change (selective e2e via a scope selector). A one-step plan = end gates only.
 Waiver: gates for an area the plan does not change (e.g. UI gates on a SQL-only plan) may be waived with owner approval; report `n.a.` in the plan's single production question.
 
 Adapt the list per repo; keep numbering stable so reports are comparable.

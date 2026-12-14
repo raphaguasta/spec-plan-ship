@@ -26,6 +26,8 @@ backlog card ─▶ spec ─▶ plan ─▶ worktree ─▶ executor/step ─▶
 7. **One question** to the human, only after all gates pass.
 8. **Merge** on "yes": merge, deploy, docs, log line, worktree cleanup.
 
+**Docs before main:** whatever reaches main brings its specs, docs and log line updated, without the human asking. Little to document is fine, but usually there is something. Optional enforcement: a pre-push/agent hook blocks the first push to main per session and repo with this reminder (repeating passes); code changes with no spec/doc change always block; trivial changes pass with a marker comment `# no-doc: <reason>`.
+
 ## Roles
 | Role | Does | Does not |
 |---|---|---|
@@ -49,7 +51,7 @@ Orchestrator does not commit as executors return. It waits for the whole group; 
 ## Cheap verification by the orchestrator
 ONE git call (`git -C <wt> log --oneline -3 --stat`) plus checkbox `[x]` and gate lines present. It does not re-run tests.
 
-Executors run only the gates and e2e suites a scope selector prints for the changed files (selective e2e), not the full suite.
+Executors run only the fast gates (related tests, typecheck, lint of touched files); no full build or E2E per step. Full suite, build and selected E2E run once at the end, before the question (`gates.md`).
 
 Executors never background anything needed to finish; long build/e2e runs in foreground with a timeout.
 

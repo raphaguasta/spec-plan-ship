@@ -55,6 +55,10 @@ Skip the trail (and the worktree) for conversation, research, reading and point 
 - One big task per session; start a new session for the next one.
 - Details: [docs/method/context-economy.md](docs/method/context-economy.md).
 
+## Docs before main
+
+- Whatever reaches main brings its specs, docs and log line updated, without the human asking. Little to document is fine, but usually there is something. Optional hook: see `docs/method/workflow.md`.
+
 ## Working with the human
 
 - Ask all clarifying questions up front, in one batch. After that, execute without pausing; decide small doubts yourself and note them.

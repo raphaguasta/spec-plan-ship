@@ -29,11 +29,11 @@ files: `path/to/file-c`
 model: sonnet-class
 specs: R-AREA-02
 do: <exact change, or the behavior to implement>
-check: `<command>`
+check: selected gates (fast only if not the final step)
 
 ## Gates
-- `<test command>`
-- `<build command>`
+- Per step (fast): related tests, typecheck, lint of touched files
+- End only: `<full test command>`, `<build command>`, selected E2E
 - `bash scripts/check-sensitive.sh`
 - `bash scripts/check-rule-ids.sh`
 

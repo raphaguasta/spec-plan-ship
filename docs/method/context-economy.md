@@ -47,6 +47,12 @@ They start cold. Give: goal, absolute paths, exact sections to read, output form
 - Change model/effort only at session start.
 - Compaction instruction to keep: current request and what remains, human decisions, files/branches/commits touched, errors and fixes, next steps. Drop: used tool output, file contents already read (keep path + finding), dead ends.
 
+## Operational sessions
+- Top-model session turned operational (≥5 consecutive CLI/log/curl calls): delegate the rest to a mid-tier subagent with goal + stop criterion, or switch the session model. A hook can nudge once per session on the 5th such call.
+
+## Auto-compaction
+- The threshold is a tunable setting. Measure where tokens go first (usually the main session dominates). Raising it trades per-turn cost for fewer lossy summaries. Value: team choice.
+
 ## Orchestrator discipline
 - Read only the step list and open questions of a plan.
 - Verify cheaply (log, `show --stat`, checkbox), do not re-run.
